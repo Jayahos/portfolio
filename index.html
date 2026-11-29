@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Vijaya Acharya | Manufacturing & Biomanufacturing Portfolio</title>
-  <meta name="description" content="Personal portfolio of Vijaya Acharya - 8+ years in manufacturing and operations, training for biomanufacturing in North Carolina.">
+  <title>Vijaya Acharya | Professional Portfolio</title>
+  <meta name="description" content="Professional Portfolio of Vijaya Acharya - 8+ years in manufacturing and operations, training for biomanufacturing in North Carolina.">
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 </head>
@@ -13,7 +13,7 @@
   <!-- Navigation Bar -->
   <nav class="navbar">
     <div class="container nav-container">
-      <a href="#" class="nav-logo">VA<span>.</span></a>
+      <a href="#" class="nav-logo">VA<span>.</span> <span class="nav-subtitle">Professional Portfolio</span></a>
       <ul class="nav-links">
         <li><a href="#about">About</a></li>
         <li><a href="#experience">Experience</a></li>
@@ -21,9 +21,26 @@
         <li><a href="#certifications">Certifications</a></li>
         <li><a href="#skills">Skills</a></li>
         <li><a href="#contact">Contact</a></li>
-        <li><a href="https://hub.jayahos.com" target="_blank" rel="noopener noreferrer">hub.jayahos.com ↗</a></li>
+        <li><a href="https://hub.jayahos.com/" target="_blank" rel="noopener noreferrer">Personal Hub ↗</a></li>
       </ul>
-      <a href="mailto:contact@jayahos.com" class="nav-btn">Get in Touch</a>
+      <div class="nav-actions">
+        <a href="mailto:contact@jayahos.com" class="nav-btn">Get in Touch</a>
+        <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation menu" aria-expanded="false">
+          <i class="fa-solid fa-bars"></i>
+        </button>
+      </div>
+    </div>
+    <!-- Mobile Navigation Drawer -->
+    <div class="mobile-nav" id="mobileNav">
+      <ul class="mobile-nav-links">
+        <li><a href="#about" class="mobile-link">About</a></li>
+        <li><a href="#experience" class="mobile-link">Experience</a></li>
+        <li><a href="#education" class="mobile-link">Education</a></li>
+        <li><a href="#certifications" class="mobile-link">Certifications</a></li>
+        <li><a href="#skills" class="mobile-link">Skills</a></li>
+        <li><a href="#contact" class="mobile-link">Contact</a></li>
+        <li><a href="https://hub.jayahos.com/" target="_blank" rel="noopener noreferrer" class="mobile-link mobile-hub-link">Personal Hub ↗</a></li>
+      </ul>
     </div>
   </nav>
 
@@ -74,6 +91,9 @@
           </p>
           <p>
             I am currently expanding this operational foundation into the life sciences sector through the <strong>AAS Biotechnology: Bioprocess Manufacturing Technology</strong> program at Wake Technical Community College.
+          </p>
+          <p>
+            Outside of my professional life, I explore books, movies, music, podcasts, and personal technology projects through my <a href="https://hub.jayahos.com/" target="_blank" rel="noopener noreferrer">Personal Hub</a>.
           </p>
           <div class="highlight-banner">
             <i class="fa-solid fa-bullseye"></i>
@@ -283,5 +303,25 @@
     </div>
   </footer>
 
+  <!-- Mobile menu script -->
+  <script>
+    const navToggle = document.getElementById('navToggle');
+    const mobileNav = document.getElementById('mobileNav');
+    if (navToggle && mobileNav) {
+      navToggle.addEventListener('click', () => {
+        const isOpen = mobileNav.classList.toggle('active');
+        navToggle.setAttribute('aria-expanded', isOpen);
+        navToggle.innerHTML = isOpen ? '<i class="fa-solid fa-xmark"></i>' : '<i class="fa-solid fa-bars"></i>';
+      });
+
+      mobileNav.querySelectorAll('.mobile-link').forEach(link => {
+        link.addEventListener('click', () => {
+          mobileNav.classList.remove('active');
+          navToggle.setAttribute('aria-expanded', 'false');
+          navToggle.innerHTML = '<i class="fa-solid fa-bars"></i>';
+        });
+      });
+    }
+  </script>
 </body>
 </html>
