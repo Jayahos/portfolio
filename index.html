@@ -16,7 +16,7 @@
 <body>
 
   <!-- Navigation Bar -->
-  <nav class="navbar">
+  <nav class="navbar" aria-label="Primary navigation">
     <div class="container nav-container">
       <a href="#" class="nav-logo">VA<span>.</span> <span class="nav-subtitle">Professional Portfolio</span></a>
       <ul class="nav-links">
@@ -26,17 +26,18 @@
         <li><a href="#certifications">Certifications</a></li>
         <li><a href="#skills">Skills</a></li>
         <li><a href="#contact">Contact</a></li>
-        <li><a href="https://jayahos.com/" target="_blank" rel="noopener noreferrer">Personal Website ↗</a></li>
+        <li><a href="https://jayahos.com/" target="_blank" rel="noopener noreferrer" class="nav-jayahos">JayaHos ↗</a></li>
       </ul>
       <div class="nav-actions">
+        <a href="https://jayahos.com/" target="_blank" rel="noopener noreferrer" class="nav-mobile-jayahos">JayaHos ↗</a>
         <a href="mailto:contact@jayahos.com" class="nav-btn">Get in Touch</a>
-        <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation menu" aria-expanded="false">
-          <i class="fa-solid fa-bars"></i>
+        <button type="button" class="nav-toggle" id="navToggle" aria-label="Toggle navigation menu" aria-controls="mobileNav" aria-expanded="false">
+          <i class="fa-solid fa-bars" aria-hidden="true"></i>
         </button>
       </div>
     </div>
     <!-- Mobile Navigation Drawer -->
-    <div class="mobile-nav" id="mobileNav">
+    <div class="mobile-nav" id="mobileNav" hidden>
       <ul class="mobile-nav-links">
         <li><a href="#about" class="mobile-link">About</a></li>
         <li><a href="#experience" class="mobile-link">Experience</a></li>
@@ -44,7 +45,7 @@
         <li><a href="#certifications" class="mobile-link">Certifications</a></li>
         <li><a href="#skills" class="mobile-link">Skills</a></li>
         <li><a href="#contact" class="mobile-link">Contact</a></li>
-        <li><a href="https://jayahos.com/" target="_blank" rel="noopener noreferrer" class="mobile-link mobile-hub-link">Personal Website ↗</a></li>
+        <li><a href="https://jayahos.com/" target="_blank" rel="noopener noreferrer" class="mobile-link mobile-hub-link">JayaHos ↗</a></li>
       </ul>
     </div>
   </nav>
@@ -310,21 +311,53 @@
 
   <!-- Mobile menu script -->
   <script>
+    const navbar = document.querySelector('.navbar');
     const navToggle = document.getElementById('navToggle');
     const mobileNav = document.getElementById('mobileNav');
+
     if (navToggle && mobileNav) {
-      navToggle.addEventListener('click', () => {
-        const isOpen = mobileNav.classList.toggle('active');
-        navToggle.setAttribute('aria-expanded', isOpen);
-        navToggle.innerHTML = isOpen ? '<i class="fa-solid fa-xmark"></i>' : '<i class="fa-solid fa-bars"></i>';
+      const toggleIcon = navToggle.querySelector('i');
+
+      const setMenuState = (open) => {
+        mobileNav.classList.toggle('active', open);
+        mobileNav.hidden = !open;
+        navToggle.setAttribute('aria-expanded', String(open));
+        if (toggleIcon) {
+          toggleIcon.className = open ? 'fa-solid fa-xmark' : 'fa-solid fa-bars';
+        }
+      };
+
+      navToggle.addEventListener('click', (event) => {
+        event.stopPropagation();
+        const isOpen = navToggle.getAttribute('aria-expanded') === 'true';
+        setMenuState(!isOpen);
       });
 
-      mobileNav.querySelectorAll('.mobile-link').forEach(link => {
-        link.addEventListener('click', () => {
-          mobileNav.classList.remove('active');
-          navToggle.setAttribute('aria-expanded', 'false');
-          navToggle.innerHTML = '<i class="fa-solid fa-bars"></i>';
-        });
+      mobileNav.querySelectorAll('.mobile-link').forEach((link) => {
+        link.addEventListener('click', () => setMenuState(false));
+      });
+
+      document.addEventListener('keydown', (event) => {
+        if (event.key === 'Escape' && navToggle.getAttribute('aria-expanded') === 'true') {
+          setMenuState(false);
+          navToggle.focus();
+        }
+      });
+
+      document.addEventListener('click', (event) => {
+        if (
+          navbar &&
+          navToggle.getAttribute('aria-expanded') === 'true' &&
+          !navbar.contains(event.target)
+        ) {
+          setMenuState(false);
+        }
+      });
+
+      window.addEventListener('resize', () => {
+        if (window.innerWidth > 900 && navToggle.getAttribute('aria-expanded') === 'true') {
+          setMenuState(false);
+        }
       });
     }
   </script>

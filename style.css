@@ -68,9 +68,11 @@ body {
 }
 
 .nav-container {
+  max-width: 1060px;
   display: flex;
   align-items: center;
   justify-content: space-between;
+  gap: 16px;
 }
 
 .nav-logo {
@@ -83,6 +85,7 @@ body {
   align-items: baseline;
   gap: 8px;
   white-space: nowrap;
+  flex-shrink: 0;
 }
 
 .nav-logo span {
@@ -102,21 +105,27 @@ body {
 
 .nav-links {
   display: flex;
+  align-items: center;
   list-style: none;
-  gap: 15px;
+  gap: 18px;
 }
 
 .nav-links a {
   text-decoration: none;
   color: var(--text-muted);
   font-weight: 500;
-  font-size: 0.9rem;
+  font-size: 0.94rem;
   white-space: nowrap;
   transition: color 0.2s ease;
 }
 
 .nav-links a:hover {
   color: var(--primary);
+}
+
+.nav-links a.nav-jayahos {
+  color: var(--primary);
+  font-weight: 600;
 }
 
 .nav-btn {
@@ -140,17 +149,38 @@ body {
 .nav-actions {
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: 10px;
+  flex-shrink: 0;
+}
+
+.nav-mobile-jayahos {
+  display: none;
+  text-decoration: none;
+  background-color: #ffffff;
+  color: var(--primary);
+  border: 1px solid var(--primary-border);
+  font-size: 0.84rem;
+  font-weight: 600;
+  padding: 6px 11px;
+  border-radius: 20px;
+  white-space: nowrap;
+  transition: all 0.2s ease;
+}
+
+.nav-mobile-jayahos:hover {
+  background-color: var(--primary-light);
 }
 
 .nav-toggle {
   display: none;
-  background: none;
+  background: #ffffff;
   border: 1px solid var(--border);
   color: var(--dark);
   font-size: 1.15rem;
-  width: 38px;
-  height: 38px;
+  min-width: 44px;
+  min-height: 44px;
+  width: 44px;
+  height: 44px;
   border-radius: 8px;
   cursor: pointer;
   align-items: center;
@@ -164,8 +194,22 @@ body {
   color: var(--primary);
 }
 
+.nav-logo:focus-visible,
+.nav-links a:focus-visible,
+.nav-btn:focus-visible,
+.nav-mobile-jayahos:focus-visible,
+.nav-toggle:focus-visible,
+.mobile-nav-links li a:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}
+
 .mobile-nav {
   display: none;
+}
+
+section[id] {
+  scroll-margin-top: 80px;
 }
 
 /* ==========================================================================
@@ -819,9 +863,15 @@ body {
 /* ==========================================================================
    RESPONSIVE DESIGN
    ========================================================================== */
-@media (max-width: 860px) {
+@media (max-width: 900px) {
   .nav-links {
     display: none;
+  }
+
+  .nav-mobile-jayahos {
+    display: inline-flex;
+    align-items: center;
+    min-height: 40px;
   }
 
   .nav-toggle {
@@ -835,7 +885,7 @@ body {
   .mobile-nav {
     border-top: 1px solid var(--border);
     margin-top: 12px;
-    padding: 12px 24px 8px;
+    padding: 12px 24px 12px;
     background: #ffffff;
     animation: slideDown 0.2s ease-out;
   }
@@ -859,8 +909,10 @@ body {
   }
 
   .mobile-nav-links li a {
-    display: block;
-    padding: 10px 12px;
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 10px 14px;
     font-size: 1rem;
     font-weight: 500;
     color: var(--text-main);
@@ -878,6 +930,38 @@ body {
     color: var(--primary);
     font-weight: 600;
     background-color: var(--primary-light);
+  }
+}
+
+@media (max-width: 520px) {
+  .nav-container {
+    padding: 0 16px;
+    gap: 8px;
+  }
+
+  .nav-logo .nav-subtitle {
+    display: none;
+  }
+
+  .nav-actions {
+    gap: 8px;
+  }
+
+  .nav-mobile-jayahos {
+    font-size: 0.82rem;
+    padding: 6px 10px;
+  }
+
+  .nav-btn {
+    font-size: 0.82rem;
+    padding: 7px 11px;
+    min-height: 40px;
+    display: inline-flex;
+    align-items: center;
+  }
+
+  .mobile-nav {
+    padding: 10px 16px 12px;
   }
 }
 
