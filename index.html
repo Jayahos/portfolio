@@ -169,27 +169,80 @@
             </div>
           </div>
 
-          <div class="course-container">
-            <p class="course-intro"><strong>Current Semester Coursework & Practical Lab Training:</strong></p>
-            <div class="course-grid">
-              <div class="course-pill">
-                <span class="course-code"><i class="fa-solid fa-spinner fa-spin-pulse"></i> BPM 110</span>
+          <div class="course-container" id="coursework-section">
+            <p class="course-intro"><strong id="current-course-heading">Current Semester Coursework &amp; Practical Lab Training:</strong></p>
+            <div class="course-grid" id="fall-2026-courses">
+              <div class="course-pill" data-course="fall-2026">
+                <span class="course-code"><i class="fa-solid fa-spinner fa-spin-pulse course-icon"></i> BPM 110</span>
                 <span class="course-name">Biomanufacturing Practices <span class="status-chip">In Progress</span></span>
                 <ul class="course-subpoints">
                   <li>Aseptic gowning, personal protective equipment (PPE), and cleanroom etiquette</li>
                   <li>Foundational cGMP awareness, batch record documentation, and contamination control</li>
-                  <li>Upstream & downstream bioprocessing workflows and sterile technique overview</li>
+                  <li>Upstream &amp; downstream bioprocessing workflows and sterile technique overview</li>
                 </ul>
               </div>
-              <div class="course-pill">
-                <span class="course-code"><i class="fa-solid fa-spinner fa-spin-pulse"></i> CIS 110</span>
+              <div class="course-pill" data-course="fall-2026">
+                <span class="course-code"><i class="fa-solid fa-spinner fa-spin-pulse course-icon"></i> CIS 110</span>
                 <span class="course-name">Introduction to Computers <span class="status-chip">In Progress</span></span>
                 <ul class="course-subpoints">
                   <li>Data management, spreadsheet operations, technical reporting, and workplace software proficiency</li>
                 </ul>
               </div>
             </div>
+
+            <p class="course-intro" style="margin-top: 1.25rem;"><strong id="spring-course-heading">Upcoming Spring 2027 Coursework (Starts Jan 7, 2027):</strong></p>
+            <div class="course-grid" id="spring-2027-courses">
+              <div class="course-pill" data-course="spring-2027">
+                <span class="course-code"><i class="fa-regular fa-calendar course-icon"></i> BPM 111</span>
+                <span class="course-name">Bioprocess Measurements <span class="status-chip">Upcoming</span></span>
+                <ul class="course-subpoints">
+                  <li>Process instrumentation, calibration, and critical process parameter (CPP) monitoring</li>
+                  <li>Analytical measurement techniques for biomanufacturing operations (Jan &ndash; Mar 2027)</li>
+                </ul>
+              </div>
+              <div class="course-pill" data-course="spring-2027">
+                <span class="course-code"><i class="fa-regular fa-calendar course-icon"></i> PTC 226</span>
+                <span class="course-name">Validation <span class="status-chip">Upcoming</span></span>
+                <ul class="course-subpoints">
+                  <li>Equipment qualification (IQ/OQ/PQ) and process validation fundamentals in cGMP</li>
+                  <li>Validation protocols, regulatory compliance, and quality documentation (Mar &ndash; May 2027)</li>
+                </ul>
+              </div>
+            </div>
           </div>
+
+          <script>
+            (function () {
+              var now = new Date();
+              var fallEnd = new Date(2026, 11, 16); // Dec 16, 2026 (after Dec 15)
+              var springStart = new Date(2027, 0, 7); // Jan 7, 2027
+
+              var fallHeading = document.getElementById("current-course-heading");
+              var springHeading = document.getElementById("spring-course-heading");
+              var fallCards = document.querySelectorAll('[data-course="fall-2026"]');
+              var springCards = document.querySelectorAll('[data-course="spring-2027"]');
+
+              if (now >= fallEnd) {
+                if (fallHeading) fallHeading.textContent = "Completed Coursework & Practical Lab Training (Fall 2026):";
+                fallCards.forEach(function (card) {
+                  var icon = card.querySelector(".course-icon");
+                  var chip = card.querySelector(".status-chip");
+                  if (icon) icon.className = "fa-solid fa-circle-check course-icon";
+                  if (chip) chip.textContent = "Completed";
+                });
+              }
+
+              if (now >= springStart) {
+                if (springHeading) springHeading.textContent = "Current Semester Coursework (Spring 2027):";
+                springCards.forEach(function (card) {
+                  var icon = card.querySelector(".course-icon");
+                  var chip = card.querySelector(".status-chip");
+                  if (icon) icon.className = "fa-solid fa-spinner fa-spin-pulse course-icon";
+                  if (chip) chip.textContent = "In Progress";
+                });
+              }
+            })();
+          </script>
         </div>
       </div>
     </section>
