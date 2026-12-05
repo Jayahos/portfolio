@@ -786,8 +786,25 @@ section[id] {
   font-size: 0.9rem;
 }
 
-.footer-copy {
-  margin-bottom: 6px;
+.footer-meta {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 0 0 6px;
+  text-align: center;
+}
+
+@media (max-width: 600px) {
+  .footer-meta {
+    flex-direction: column;
+    gap: 0.25rem;
+  }
+
+  .footer-sep {
+    display: none;
+  }
 }
 
 .footer-link {
