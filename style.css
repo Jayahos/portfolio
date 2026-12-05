@@ -1,18 +1,18 @@
 /* ==========================================================================
-   PORTFOLIO STYLING: Vijaya Acharya (jayahos.com)
+   PORTFOLIO STYLING: Vijaya Acharya (portfolio.jayahos.com)
    Modern, sleek, polished & interactive web design
    ========================================================================== */
 
 :root {
-  --primary: #0085CA;            /* Carolina Blue */
-  --primary-hover: #006da6;
+  --primary: #006ba3;            /* WCAG AA Accessible Carolina Blue */
+  --primary-hover: #00527d;
   --primary-light: #eff8ff;
   --primary-border: #bfdbfe;
   
   --dark: #0f172a;               /* Modern Slate 900 */
   --dark-card: #1e293b;
   --text-main: #1e293b;          /* Crisp high contrast text */
-  --text-muted: #64748b;         /* Muted Slate 500 */
+  --text-muted: #475569;         /* WCAG AA Slate 600 */
   
   --bg-page: #f8fafc;            /* Clean light grey/slate background */
   --bg-card: #ffffff;
@@ -123,11 +123,6 @@ body {
   color: var(--primary);
 }
 
-.nav-links a.nav-jayahos {
-  color: var(--primary);
-  font-weight: 600;
-}
-
 .nav-btn {
   text-decoration: none;
   background-color: var(--primary-light);
@@ -153,24 +148,6 @@ body {
   flex-shrink: 0;
 }
 
-.nav-mobile-jayahos {
-  display: none;
-  text-decoration: none;
-  background-color: #ffffff;
-  color: var(--primary);
-  border: 1px solid var(--primary-border);
-  font-size: 0.84rem;
-  font-weight: 600;
-  padding: 6px 11px;
-  border-radius: 20px;
-  white-space: nowrap;
-  transition: all 0.2s ease;
-}
-
-.nav-mobile-jayahos:hover {
-  background-color: var(--primary-light);
-}
-
 .nav-toggle {
   display: none;
   background: #ffffff;
@@ -194,12 +171,8 @@ body {
   color: var(--primary);
 }
 
-.nav-logo:focus-visible,
-.nav-links a:focus-visible,
-.nav-btn:focus-visible,
-.nav-mobile-jayahos:focus-visible,
-.nav-toggle:focus-visible,
-.mobile-nav-links li a:focus-visible {
+a:focus-visible,
+button:focus-visible {
   outline: 2px solid var(--primary);
   outline-offset: 2px;
 }
@@ -254,24 +227,6 @@ section[id] {
   border-radius: 50%;
   object-fit: cover;
   display: block;
-}
-
-.avatar-placeholder {
-  width: 100%;
-  height: 100%;
-  border-radius: 50%;
-  background: #ffffff;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  position: relative;
-}
-
-.avatar-initials {
-  font-size: 2.2rem;
-  font-weight: 800;
-  color: var(--primary);
-  letter-spacing: -1px;
 }
 
 .status-badge {
@@ -424,12 +379,6 @@ section[id] {
   display: flex;
   align-items: center;
   gap: 8px;
-}
-
-.title-num {
-  font-family: monospace;
-  color: var(--primary);
-  font-weight: 600;
 }
 
 /* ==========================================================================
@@ -587,17 +536,6 @@ section[id] {
   margin-top: 2px;
 }
 
-.badge-target {
-  background: #fef3c7;
-  color: #92400e;
-  border: 1px solid #fde68a;
-  padding: 4px 10px;
-  border-radius: 6px;
-  font-size: 0.85rem;
-  font-weight: 700;
-  white-space: nowrap;
-}
-
 .course-container {
   margin-top: 16px;
   padding-top: 16px;
@@ -608,6 +546,10 @@ section[id] {
   margin-bottom: 10px;
   font-size: 0.95rem;
   color: var(--dark);
+}
+
+.course-intro-spaced {
+  margin-top: 1.25rem;
 }
 
 .course-grid {
@@ -641,25 +583,14 @@ section[id] {
   line-height: 1.4;
 }
 
-.highlight-card {
-  border-color: #bae6fd !important;
-  background: #f0f9ff !important;
-}
-
-.highlight-icon {
-  background: #0284c7 !important;
-  color: #ffffff !important;
-}
-
 .status-chip {
   display: inline-block;
   font-size: 0.72rem;
   font-weight: 600;
   color: #0369a1;
   background: #e0f2fe;
-  padding: 2px 6px;
+  padding: 2px 7px;
   border-radius: 4px;
-  margin-left: 6px;
 }
 
 .course-code {
@@ -670,6 +601,10 @@ section[id] {
 }
 
 .course-name {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
   font-size: 0.92rem;
   font-weight: 500;
   color: #334155;
@@ -680,7 +615,7 @@ section[id] {
    ========================================================================== */
 .certifications-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  grid-template-columns: repeat(2, 1fr);
   gap: 16px;
 }
 
@@ -714,7 +649,7 @@ section[id] {
   flex-shrink: 0;
 }
 
-.cert-details h4 {
+.cert-details h3 {
   font-size: 0.98rem;
   font-weight: 700;
   color: var(--dark);
@@ -831,12 +766,12 @@ section[id] {
 
 .linkedin-btn {
   background-color: #ffffff;
-  color: #0077b5;
-  border: 1px solid #0077b5;
+  color: var(--primary);
+  border: 1px solid var(--primary);
 }
 
 .linkedin-btn:hover {
-  background-color: #0077b5;
+  background-color: var(--primary);
   color: #ffffff;
   transform: translateY(-2px);
 }
@@ -855,6 +790,17 @@ section[id] {
   margin-bottom: 6px;
 }
 
+.footer-link {
+  color: var(--primary);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  font-weight: 600;
+}
+
+.footer-link:hover {
+  color: var(--primary-hover);
+}
+
 .footer-meaning {
   font-style: italic;
   font-size: 0.95rem;
@@ -866,12 +812,6 @@ section[id] {
 @media (max-width: 900px) {
   .nav-links {
     display: none;
-  }
-
-  .nav-mobile-jayahos {
-    display: inline-flex;
-    align-items: center;
-    min-height: 40px;
   }
 
   .nav-toggle {
@@ -925,12 +865,6 @@ section[id] {
     background-color: var(--primary-light);
     color: var(--primary);
   }
-
-  .mobile-nav-links li a.mobile-hub-link {
-    color: var(--primary);
-    font-weight: 600;
-    background-color: var(--primary-light);
-  }
 }
 
 @media (max-width: 520px) {
@@ -945,11 +879,6 @@ section[id] {
 
   .nav-actions {
     gap: 8px;
-  }
-
-  .nav-mobile-jayahos {
-    font-size: 0.82rem;
-    padding: 6px 10px;
   }
 
   .nav-btn {
@@ -986,8 +915,27 @@ section[id] {
     gap: 8px;
   }
 
-  .job-period, .badge-target {
+  .job-period {
     align-self: flex-start;
+  }
+
+  .certifications-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ==========================================================================
+   REDUCED MOTION ACCESSIBILITY
+   ========================================================================== */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
   }
 }
 
@@ -995,23 +943,28 @@ section[id] {
    PRINT / SAVE AS PDF STYLING
    Optimizes page into a clean 1-2 page executive resume
    ========================================================================== */
+@page {
+  size: letter;
+  margin: 0.5in;
+}
+
 @media print {
   .navbar,
   .hero-actions,
   .btn-primary,
   .btn-secondary,
   .btn-icon,
-  .pulse-ring,
   .status-badge,
   .site-footer,
-  .contact-links {
+  .contact-links,
+  .print-hide {
     display: none !important;
   }
 
   body {
     background: #ffffff !important;
     color: #000000 !important;
-    font-size: 11pt !important;
+    font-size: 10.5pt !important;
     line-height: 1.4 !important;
   }
 
@@ -1022,7 +975,7 @@ section[id] {
   }
 
   .hero-section {
-    padding: 0 0 15px 0 !important;
+    padding: 0 0 12px 0 !important;
     border-bottom: 2px solid #333 !important;
     background: none !important;
   }
@@ -1040,7 +993,7 @@ section[id] {
   }
 
   .hero-tagline {
-    font-size: 11pt !important;
+    font-size: 10.5pt !important;
     color: #222 !important;
     margin-bottom: 0 !important;
   }
@@ -1050,22 +1003,18 @@ section[id] {
   }
 
   .section {
-    padding: 14px 0 !important;
+    padding: 12px 0 !important;
     border-bottom: 1px solid #ccc !important;
-    page-break-inside: avoid;
   }
 
   .section-title {
-    font-size: 12pt !important;
+    font-size: 11.5pt !important;
     color: #004d77 !important;
     margin-bottom: 8px !important;
     border-bottom: 1px solid #004d77;
     padding-bottom: 3px;
     text-transform: uppercase;
-  }
-
-  .title-num {
-    display: none !important;
+    break-after: avoid;
   }
 
   .about-card,
@@ -1080,13 +1029,19 @@ section[id] {
     background: none !important;
   }
 
+  .experience-card,
+  .course-pill,
+  .cert-item {
+    break-inside: avoid;
+  }
+
   .experience-card {
-    margin-bottom: 12px !important;
+    margin-bottom: 10px !important;
     border-left: none !important;
   }
 
   .role-title {
-    font-size: 11pt !important;
+    font-size: 10.5pt !important;
     font-weight: bold !important;
   }
 
@@ -1099,11 +1054,11 @@ section[id] {
     background: none !important;
     padding: 0 !important;
     font-size: 9.5pt !important;
-    color: #555 !important;
+    color: #444 !important;
   }
 
   .bullet-list li {
-    font-size: 10pt !important;
+    font-size: 9.5pt !important;
     line-height: 1.35 !important;
   }
 
@@ -1124,12 +1079,12 @@ section[id] {
   }
 
   .contact-card::after {
-    content: "Email: contact@jayahos.com  |  LinkedIn: linkedin.com/in/vijaya-acharya-130829423  |  Location: North Carolina";
+    content: "Email: contact@jayahos.com  |  LinkedIn: linkedin.com/in/vijaya-acharya-130829423  |  Portfolio: portfolio.jayahos.com";
     display: block;
-    font-size: 10pt;
+    font-size: 9.5pt;
     font-weight: 600;
     color: #222;
-    margin-top: 5px;
+    margin-top: 4px;
   }
 
   .contact-text {
