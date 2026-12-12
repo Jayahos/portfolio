@@ -662,6 +662,28 @@ section[id] {
   color: var(--text-muted);
 }
 
+.cert-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  margin-top: 8px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--primary);
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.cert-link:hover {
+  color: var(--primary-hover);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.cert-link i {
+  font-size: 0.72rem;
+}
+
 /* ==========================================================================
    SKILLS
    ========================================================================== */
